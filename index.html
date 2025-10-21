@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY JACK</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* Container Utama */
+        .payment-container {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .payment-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .payment-header p {
+            color: #aaa;
+            font-size: 16px;
+        }
+        
+        /* Metode Pembayaran */
+        .payment-method {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: #151515;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: #444;
+        }
+        
+        .method-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .method-title i {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #00a2ff;
+        }
+        
+        .method-title h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .method-details {
+            margin-left: 34px;
+        }
+        
+        .method-details p {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(90deg, #00a2ff, #0077cc);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: linear-gradient(90deg, #0077cc, #005a99);
+            transform: scale(1.05);
+        }
+        
+        /* QRIS Section */
+        .qris-section {
+            text-align: center;
+            padding: 20px;
+            background-color: #151515;
+            border-radius: 15px;
+            border: 1px solid #333;
+            margin-bottom: 25px;
+        }
+        
+        .qris-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 15px auto;
+            background-color: #222;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #444;
+        }
+        
+        .qris-placeholder::before {
+            content: "QR Code";
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .admin-contact {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #111;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .admin-contact p {
+            margin-bottom: 10px;
+        }
+        
+        .contact-btn {
+            background: linear-gradient(90deg, #ff6b00, #ff4500);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .contact-btn:hover {
+            background: linear-gradient(90deg, #ff4500, #cc3700);
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .payment-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        /* Animasi */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsif */
+        @media (max-width: 600px) {
+            .payment-container {
+                padding: 20px;
+            }
+            
+            .payment-header h1 {
+                font-size: 24px;
+            }
+            
+            .qris-placeholder {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>PEMBAYARAN</h1>
+            <p>Pilih metode pembayaran yang tersedia</p>
+        </div>
+        
+        <div class="payment-method">
+            <div class="method-title">
+                <i>💳</i>
+                <h3>DANA</h3>
+            </div>
+            <div class="method-details">
+                <p><strong>Nomor:</strong> 087745141187</p>
+                <p><strong>Atas Nama:</strong> NYEL**</p>
+                <button class="copy-btn" onclick="copyToClipboard('087745141187')">Salin Nomor</button>
+            </div>
+        </div>
+        
+        <div class="qris-section">
+            <div class="method-title" style="justify-content: center;">
+                <i>📱</i>
+                <h3>QRIS</h3>
+            </div>
+            <p>Scan kode QR di bawah untuk pembayaran</p>
+            <div class="qris-placeholder pulse"></div>
+            
+            <div class="admin-contact">
+                <p><strong>QRIS tidak tersedia?</strong></p>
+                <p>Silakan hubungi admin untuk mendapatkan QRIS</p>
+                <button class="contact-btn">Hubungi Admin</button>
+            </div>
+        </div>
+        
+        <div class="payment-footer">
+            <p>Pastikan pembayaran Anda sesuai dengan nominal yang diminta</p>
+            <p>© 2023 Payment Gateway</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Nomor DANA berhasil disalin: ' + text);
+            }, function(err) {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+        
+        // Efek untuk tombol hubungi admin
+        document.querySelector('.contact-btn').addEventListener('click', function() {
+            alert('Silakan hubungi admin melalui WhatsApp atau media lainnya untuk mendapatkan QRIS.');
+        });
+    </script>
+</body>
+</html>
